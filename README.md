@@ -2,7 +2,7 @@
 
 A support agent for an e-commerce operations team. It answers from policy documents with citations, prepares refunds and cancellations on a real database, and never refunds the same order twice, even when a backend fails halfway.
 
-**Live app:** _add your link here_
+**Live app:** [opsledger-qmal.onrender.com](https://opsledger-qmal.onrender.com). It sleeps when idle, so the first load can take about a minute.
 
 | Test group | Pass rate |
 |---|---|
