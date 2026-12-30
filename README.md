@@ -165,15 +165,25 @@ The high p95 comes from the free model tier: some calls time out after 15 second
 
 ## Post-mortem
 
-> **To write yourself.** The assignment asks for this section in your own words: 2 real failures the evals caught, and the exact change that fixed each one. The first run, before any fix, is saved with full transcripts in [`evals/results/run1_baseline.json`](evals/results/run1_baseline.json).
+Transcripts of the first run, before any fix: [`evals/results/run1_baseline.json`](evals/results/run1_baseline.json).
 
-### Failure 1
+### Failure 1: `abstain-price-match`
 
-_What failed, why, and the change that fixed it._
+The AI claimed that it had escalated the issue, but no actual support case was created. The fix was added in `_keep_escalation_promise` in `app/agent.py`.
 
-### Failure 2
+### Failure 2: `chaos-second-request`
 
-_What failed, why, and the change that fixed it._
+The order was already refunded, but the AI incorrectly said another refund was waiting for approval. The fix was made in `WAITING` in `app/grounding.py` and through an additional system prompt instruction in `app/agent.py`.
+
+**Tool usage:** The AI relied on its previous memory instead of calling the tool again to check the latest order status.
+
+**Money protection:** The one-refund-per-order rule prevented duplicate refunds, ensuring that no additional money was lost.
+
+### What I learned
+
+**Trust and verification:** We should not blindly trust an AI agent's statements. Every action it claims to perform must be verified through actual system records or database checks.
+
+**Main learning:** An AI agent must verify actions, check updated information, follow business rules, and provide responses based on actual system results rather than assumptions.
 
 ## AI assistance
 
